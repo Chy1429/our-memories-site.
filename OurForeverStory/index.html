@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Forever Story</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe6ec, #fff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    h1 {
+      color: #ff5c8d;
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ff8fa3;
+      text-align: center;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 10px;
+      background-color: #ff5c8d;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>💞 Our Forever Story 💞</h1>
+  <p>Enter the secret date to unlock our world 💗</p>
+  <input type="password" id="passcode" placeholder="DDMMYYYY">
+  <button onclick="checkPass()">Unlock</button>
+
+  <script>
+    function checkPass() {
+      const pass = document.getElementById("passcode").value;
+      if (pass === "31072025") {
+        window.location.href = "home.html";
+      } else {
+        alert("Wrong passcode 😢 Try again!");
+      }
+    }
+  </script>
+</body>
+</html>

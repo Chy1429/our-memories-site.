@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Special Dates 💖</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to bottom, #ffd6dc, #ffeef2);
+      color: #333;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    h1 {
+      background-color: #ffb6c1;
+      color: white;
+      padding: 20px 0;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .date-box {
+      background: #ffe6ea;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin: 15px 0;
+      padding: 20px;
+      width: 90%;
+      max-width: 600px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .date-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .date-box b {
+      font-size: 1.3rem;
+      color: #ff5c8d;
+    }
+
+    .date-box p {
+      margin: 5px 0;
+      font-size: 1rem;
+    }
+
+    .countdown {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      color: #555;
+      background: #fff3f5;
+      border-radius: 12px;
+      padding: 5px 10px;
+      display: inline-block;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .back-btn {
+      margin-top: 30px;
+      background: #ff9ab3;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .back-btn:hover {
+      background: #ff7a9a;
+    }
+  </style>
+</head>
+
+<body>
+ <iframe src="music_player.html" allow="autoplay" style="display:none;"></iframe>
+
+  <h1>💞 Our Special Dates 💞</h1>
+
+  <div class="container">
+
+    <div class="date-box" data-event="anniversary">
+      💖 <b>Our Anniversary</b>
+      <p>31 July 2025 — The day our forever story began 💌</p>
+      <div class="countdown" id="anniversary"></div>
+    </div>
+
+    <div class="date-box" data-event="herBirthday">
+      🎂 <b>Her Birthday</b>
+      <p>21 February 2026 — My Queen was born 👑</p>
+      <div class="countdown" id="herBirthday"></div>
+    </div>
+
+    <div class="date-box" data-event="myBirthday">
+      🎂 <b>My Birthday</b>
+      <p>11 March 2026 — Her Babu came to this world 🐣</p>
+      <div class="countdown" id="myBirthday"></div>
+    </div>
+
+    <div class="date-box" data-event="firstDate">
+      ✨ <b>Our First Date</b>
+      <p>11 August 2025 — The most magical day ever 🌙</p>
+      <div class="countdown" id="firstDate"></div>
+    </div>
+
+  </div>
+
+  <a href="index.html" class="back-btn">← Back to Home</a>
+
+  <script>
+  function updateCountdown(id, month, day) {
+    const now = new Date();
+    let year = now.getFullYear();
+    let targetDate = new Date(`${month} ${day}, ${year} 00:00:00`).getTime();
+
+    // If the date already passed this year, use next year
+    if (targetDate < now.getTime()) {
+      year++;
+      targetDate = new Date(`${month} ${day}, ${year} 00:00:00`).getTime();
+    }
+
+    const countdown = document.getElementById(id);
+
+    function refreshCountdown() {
+      const currentTime = new Date().getTime();
+      const distance = targetDate - currentTime;
+
+      if (distance < 0) {
+        countdown.innerHTML = "🎉 Happening Now!";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdown.innerHTML = `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    refreshCountdown();
+    setInterval(refreshCountdown, 1000);
+  }
+
+  // 🎉 Auto-updating countdowns every year
+  updateCountdown("anniversary", "July", 31);
+  updateCountdown("herBirthday", "February", 21);
+  updateCountdown("myBirthday", "March", 11);
+  updateCountdown("firstDate", "August", 11);
+</script>
+
+</body>
+</html>
